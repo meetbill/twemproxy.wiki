@@ -33,12 +33,22 @@ struct instance {
 };
 
 ```
-> * 这个 instance 就相当于是一个 twemproxy 实例，一个 twemproxy 进程对应一个 instance，后边整个程序的初始化很多都会用到。注意 这里面 一个 instance 对应于一个 context，而一个 context 维护一个 server pool 列表。也就是说一个 instance 可以包含多个 server pool.
-> * 接下来就调用了 nc_set_default_options（） 这个是用来设置上述 instance 实例 nci 的各项参数的默认值。
-> * 然后就是 nc_get_options（），这个函数是读取命令行参数，如果有则覆盖上一个函数所设置的默认参数。
-> * 如果配置了 -t 选项 则 nc_test_conf : 用于对配置文件做检查，以确保配置文件格式的正确。
-> * 之后调用 nc_pre_run，启动之前做一些预处理，包括：初始化日志级别以及日志文件；设置是否后台运行；对信号做初始化处理；是否创建 pid 文件。
-> * 接下来调用 nc_run 开始启动 proxy；这个函数完成的工作就是调用 core_start 创建 context, 然后进入死循环调用 core_loop 开始整个事件循环的处理，接受请求并处理。当然，core_start 以及 core_loop 这两个函数里边还包含了大量的处理工作，包括，配置文件解析以及读取，相关组件 (server_pool，conf,context) 的初始化等等，这些后边详细讲述。
+> * 这个 instance 就相当于是一个 twemproxy 实例
+>   * 一个 twemproxy 进程对应一个 instance，后边整个程序的初始化很多都会用到。
+>   * 注意：这里面 一个 instance 对应于一个 context
+>   * 一个 context 维护一个 server pool 列表。也就是说一个 instance 可以包含多个 server pool.
+> * 调用 nc_set_default_options（） 用来设置 instance 实例 nci 的各项参数的默认值。
+> * 调用 nc_get_options（），读取命令行参数，如果有则覆盖上一个函数所设置的默认参数。
+> * 如配置 -t 选项 nc_test_conf : 用于对配置文件做检查，以确保配置文件格式的正确。
+> * 之后调用 nc_pre_run，启动之前做一些预处理，包括：
+>   * 初始化日志级别以及日志文件；
+>   * 设置是否后台运行；
+>   * 对信号做初始化处理；
+>   * 是否创建 pid 文件。
+> * 接下来调用 nc_run 开始启动 proxy；
+>   * 这个函数完成的工作就是调用 core_start 创建 context,
+>   * 然后进入死循环调用 core_loop 开始整个事件循环的处理，接受请求并处理
+>     * 当然，core_start 以及 core_loop 这两个函数里边还包含了大量的处理工作，包括，配置文件解析以及读取，相关组件 (server_pool，conf,context) 的初始化等等，这些后边详细讲述。
 
 启动后，整体结构可以用下面的图进行一个描述：
 
