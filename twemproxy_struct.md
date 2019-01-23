@@ -1,3 +1,3 @@
 # 整体模块图
 
-![arch](https://github.com/meetbill/twemproxy/blob/master/images/arch/twproxy_struct.png)
+![struct](https://github.com/meetbill/twemproxy/blob/master/images/twproxy_struct.png)
