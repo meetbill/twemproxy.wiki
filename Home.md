@@ -7,3 +7,6 @@
 > * 协议
 >   * [redis 请求包解析](https://github.com/meetbill/twemproxy/wiki/twemproxy_redis)
 > * [日志](https://github.com/meetbill/twemproxy/wiki/log)
+
+## 想法
+如果代理的是当做存储使用的话，则需要做好分片
